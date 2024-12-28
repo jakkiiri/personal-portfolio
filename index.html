@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Personal Portfolio Website</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/28217c87b5.js" crossorigin="anonymous"></script>
 </head>
 <body>
 <div id="header">
@@ -15,6 +16,7 @@
             <ul>
                 <li><a href="#">Home</a></li>
                 <li><a href="#">About</a></li>
+                <li><a href="#">Skills</a></li>
                 <li><a href="#">Projects</a></li>
                 <li><a href="#">Contact</a></li>
             </ul>
@@ -41,14 +43,144 @@
                 </p>
 
                 <div class="tab-titles">
-                    <p class="tab-links">Skills</p>
-                    <p class="tab-links">Experience</p>
-                    <p class="tab-links">Education</p>
+                    <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
+                    <p class="tab-links" onclick="opentab('experience')">Experience</p>
+                    <p class="tab-links"onclick="opentab('education')">Education</p>
+                </div>
+                <div class="tab-contents active-tab" id="skills">
+                    <ul>
+                        <li><span>Frontend Development</span><br>Web Development Using Javascript, html, and Css</li>
+                        <li><span>Machine Learning</span><br>Autonomous Navigation and Object Detection Using ML Libaries</li>
+                        <li><span>Robotic Simulations</span><br>High Fidelity Simulations Using Unity</li>
+                    </ul>
+                </div>
+                <div class="tab-contents" id="experience">
+                    <ul>
+                        <li><span>2024 - Current</span><br>Software Developer - UofT Rover for Space Exploration (RSX)</li>
+                        <li><span>2024</span><br>Techinical Mentor - RSX Seek Jr. Robotics Competition</li>
+                    </ul>
+                </div>
+                <div class="tab-contents" id="education">
+                    <ul>
+                        <li><span>2024 - Current</span><br>BASc in Engineering Science - University of Toronto</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </div>
 </div>
+<!--------------------skills------------------------------->
+<div id="skills">
+    <div class="container">
+        <h1 class="sub-title">Skills</h1>
+        <div class="skills">
+            <div>
+                <i class="fa-solid fa-code"></i>
+                <h2>Programming Languages</h2>
+                <p>Proficient in C, C++, Java, Javascript, Python, C#, html, Css</p>
+                <a href="#">Learn more</a>
+            </div>
+            <div>
+                <i class="fa-solid fa-hexagon-nodes-bolt"></i>
+                <h2>Machine Learning</h2>
+                <p>Experienced with ML libraries (OpenCV, Tensorflow) and Computer Vision</p>
+                <a href="#">Learn more</a>
+            </div>
+            <div>
+                <i class="fa-solid fa-crop"></i>
+                <h2>UI/UX Design</h2>
+                <p>Developed high-quality & responsive frontend web interfaces using HTML and CSS.</p>
+                <a href="#">Learn more</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!------------projects--------------------->
+<div id="projects">
+    <div class="container">
+        <h1 class="sub-title">Projects</h1>
+        <div class="work-list">
+            <div class="work">
+                <img src="images/work-1.png">
+                <div class="layer">
+                    <h3>Krackle.co</h3>
+                    <p>Online multiplayer game where users compete in a game of Try Not to Laugh.  
+                        ML is used to recognize facial expressions
+                    </p>
+                    <a href="https://www.krackle.co/"><i class="fa-solid fa-up-right-from-square"></i></a>
+                </div>
+            </div>
+            <div class="work">
+                <img src="images/work-2.png">
+                <div class="layer">
+                    <h3>Teaching Basics</h3>
+                    <p> 2D task based horror game that incorporates a functional enemy AI using the Breadth First Search
+                        (BFS) algorithm
+                    </p>
+                    <a href="https://github.com/jakkiiri/mrswongsbasics"><i class="fa-solid fa-up-right-from-square"></i></a></div>
+            </div>
+            <div class="work">
+                <img src="images/work-3.png">
+                <div class="layer">
+                    <h3>Bicycle Generator</h3>
+                    <p>DC generator that transforms the kinetic energy of bicycle gears into usable electrical energy.  
+                       Adapters are used to charge mobile devices
+                    </p>
+                    <a href="#"><i class="fa-solid fa-up-right-from-square"></i></a>
+                </div>
+            </div>
+        </div>
+        <a href="#" class="btn">See more</a>
+    </div>
+</div>
+<!-----------Contact--------->
+<div id="contact">
+    <div class="container">
+        <div class="row">
+            <div class="contact-left">
+                <h1 class = "sub-title">Contact Me</h1>
+                <p><i class="fa-solid fa-paper-plane"></i> licc06ca@gmail.com</p>
+                <p><i class="fa-solid fa-square-phone"></i> 647-395-0715</p>
+                <div class="social-icons">
+                    <a href="https://www.linkedin.com/in/jacky-li-851687282/"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://github.com/jakkiiri"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.instagram.com/jakkiiri/"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-slack"></i></a>
+                </div>
+                <a href="images/LiJackyCV.pdf" download class="btn btn2">Download CV</a>
+            </div>
+            <div class="contact-right">
+                <form>
+                    <input type="text" name="Name" placeholder="Your Name" required>
+                    <input type="email" name="Email" placeholder="Your Email" required>
+                    <textarea name="Message" rows = "6" placeholder="Your Message"></textarea>
+                    <button type = "submit" class="btn btn2">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>Copyright © Jacky. Made with HTML & CSS</p>
+    </div>
+</div>
+
+<script>
+
+    var tablinks = document.getElementsByClassName("tab-links");
+    var tabcontents = document.getElementsByClassName("tab-contents");
+
+    function opentab(tabname){
+        for (tablink of tablinks){
+            tablink.classList.remove("active-link");
+        }
+        for (tabcontent of tabcontents){
+            tabcontent.classList.remove("active-tab");
+        }
+        event.currentTarget.classList.add("active-link");
+        document.getElementById(tabname).classList.add("active-tab");
+    }
+
+</script>
 
 </body>
 </html>
