@@ -18,16 +18,6 @@
     <script src="https://kit.fontawesome.com/28217c87b5.js" crossorigin="anonymous"></script>
 </head>
 <body>
-<!---webring-->
-<div class="webring-container">
-    <a href="https://webring.ayanali.net/#https://jakkii.ca?nav=prev" class="webring-arrow" title="Previous site">←</a>
-    <a href="https://webring.ayanali.net/#https://jakkii.ca" class="webring-logo" target="_blank">
-        <img src="https://webring.ayanali.net/img/icon-dark.svg" alt="The Unnamed Webring"/>
-        <span class="webring-tooltip">Join the Webring</span>
-    </a>
-    <a href="https://webring.ayanali.net/#https://jakkii.ca?nav=next" class="webring-arrow" title="Next site">→</a>
-</div>
-
 <!--------------------nav------------------------------->
 <nav id="navbar">
     <div class="nav-inner">
@@ -80,7 +70,21 @@
             <div class="about-text reveal">
                 <p class="eyebrow">01 &mdash; About</p>
                 <h1 class="sub-title">About Me</h1>
-                <p>
+                <!-- short versions shown on phones only -->
+                <p class="only-mobile">
+                    I am a third-year <a href="https://engsci.utoronto.ca/" target="_blank">Engineering Science</a> student at
+                    U of T (Machine Intelligence, Robotics minor) and a research intern at the
+                    <a href="https://vectorinstitute.ai/" target="_blank">Vector Institute</a>, collaborating with
+                    <a href="https://bair.berkeley.edu/" target="_blank">BAIR</a> under
+                    <a href="https://people.eecs.berkeley.edu/~trevor/" target="_blank">Trevor Darrell</a> and
+                    <a href="https://roeiherz.github.io/" target="_blank">Roei Herzig</a>.
+                </p>
+                <p class="only-mobile">
+                    I study the <b>internal representations of robot learning models</b> (world-action models and VLAs)
+                    and use them to make robots more reliable on <b>precise, long-horizon, and out-of-distribution</b> tasks.
+                </p>
+
+                <p class="only-desktop">
                     I am a third-year undergraduate in <a href="https://engsci.utoronto.ca/" target="_blank">Engineering Science</a>
                     at the University of Toronto, majoring in Machine Intelligence with a minor in Robotics.
                     I am currently a research intern at the <a href="https://vectorinstitute.ai/" target="_blank">Vector Institute</a>,
@@ -93,14 +97,14 @@
                     <a href="https://chem-eng.utoronto.ca/people/sanchez-lengeling-benjamin/" target="_blank">Prof. Benjamin Sanchez-Lengeling</a>
                     at the <a href="https://acceleration.utoronto.ca/" target="_blank">Acceleration Consortium</a>.
                 </p>
-                <p>
+                <p class="only-desktop">
                     My long-term goal is to understand the <b>internal features of AI robotic models</b> and use these findings to
                     make them more reliable. I am interested in bridging ideas from LLM interpretability, such as probing,
                     activation localization, and representation steering, to world-action models and VLAs, and in using the
                     <b>representations these models learn</b> to adapt them to <b>precise, long-horizon, and out-of-distribution</b>
                     manipulation tasks.
                 </p>
-                <p>
+                <p class="only-desktop">
                     Outside research, I am the Software Lead of U of T's
                     <a href="https://rsx.skule.ca/" target="_blank">Robotics for Space Exploration (RSX)</a> team, where I lead
                     the software subteam's work on path planning, computer vision, and robotic manipulation.
@@ -110,11 +114,16 @@
 
                 <div class="opportunity-callout">
                     <i class="fa-solid fa-bullhorn"></i>
-                    <p>
+                    <p class="only-desktop">
                         <b>I am currently looking for a thesis supervisor at U of T for Fall 2027</b>, as well as
                         <b>Master's/PhD positions starting in Fall 2028</b>. If you are interested in potential
                         collaboration, please feel free to reach out by <a href="mailto:jakkii.li@mail.utoronto.ca">email</a>
                         or through the <a href="#contact">contact form</a> below!
+                    </p>
+                    <p class="only-mobile">
+                        <b>Looking for a U of T thesis supervisor (Fall 2027)</b> and <b>Master's/PhD positions (Fall 2028)</b>.
+                        Reach out by <a href="mailto:jakkii.li@mail.utoronto.ca">email</a> or the
+                        <a href="#contact">contact form</a>!
                     </p>
                 </div>
 
@@ -169,7 +178,12 @@
                     <p class="exp-role">Research Collaborator (Vector Institute) <span class="dot">·</span> Remote</p>
                     <p class="exp-advisor">Advised by <a href="https://people.eecs.berkeley.edu/~trevor/" target="_blank">Trevor Darrell</a>
                         and <a href="https://roeiherz.github.io/" target="_blank">Roei Herzig</a></p>
-                    <ul>
+                    <ul class="only-mobile">
+                        <li>Co-developed <b>HeadLight</b>, which adapts only task-relevant attention heads in World-Action Models (2nd author, under review).</li>
+                        <li>Beats full fine-tuning and LoRA across WAM architectures.</li>
+                        <li>Built DTW-based progress estimation from human demos.</li>
+                    </ul>
+                    <ul class="only-desktop">
                         <li>Co-developed <b>HeadLight</b>, a framework that finds attention heads specialized for interaction targeting
                             and motion modeling in World-Action Models (WAMs) and adapts only those heads. Second author, under review.</li>
                         <li>Evaluated HeadLight across multiple WAM architectures, showing that targeted head-level adaptation
@@ -194,7 +208,12 @@
                         <a href="https://chem-eng.utoronto.ca/people/ya-huei-cathy-chin/" target="_blank">Prof. Cathy Chin</a>,
                         <a href="https://chem-eng.utoronto.ca/people/sanchez-lengeling-benjamin/" target="_blank">Prof. Benjamin Sanchez-Lengeling</a>, and
                         <a href="https://scholar.google.com/citations?user=w8Ak4tsAAAAJ" target="_blank">Prof. Weilai Yu</a></p>
-                    <ul>
+                    <ul class="only-mobile">
+                        <li>Led robotic platform engineering for <b>Gibbie</b>.</li>
+                        <li>Synced an Opentrons Flex with a UR5e arm for high-throughput experiments.</li>
+                        <li>Built scientific agents that turn SOPs into robot protocols.</li>
+                    </ul>
+                    <ul class="only-desktop">
                         <li>Led robotic platform engineering for the <b>Gibbie</b> project.</li>
                         <li>Extended Matter Lab's hardware orchestration libraries to synchronize an Opentrons Flex liquid handler
                             with a UR5e arm for parallel, high-throughput biofuel absorption experiments.</li>
@@ -248,7 +267,8 @@
                         <h2>Robotics for Space Exploration (RSX)</h2>
                     </div>
                     <p class="exp-role">Software Lead <span class="dot">·</span> University of Toronto</p>
-                    <ul>
+                    <p class="exp-summary only-mobile">Path planning, computer vision, and robotic arm manipulation.</p>
+                    <ul class="only-desktop">
                         <li>Path-planning simulation on desert and mountain terrain.</li>
                         <li>Computer vision models for object recognition.</li>
                         <li>Pick-and-place policy training on the team's custom robotic arm.</li>
@@ -264,7 +284,8 @@
                         <h2>Skule Stageband</h2>
                     </div>
                     <p class="exp-role">Conductor <span class="dot">·</span> University of Toronto</p>
-                    <ul>
+                    <p class="exp-summary only-mobile">Also plays piano and violin, and sings.</p>
+                    <ul class="only-desktop">
                         <li>Conducting U of T Engineering's Skule Stageband.</li>
                         <li>Musician on piano, violin, and vocals.</li>
                     </ul>

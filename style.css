@@ -848,6 +848,14 @@ form .btn2:disabled{
 nav .fa-solid{
     display: none;
 }
+/* shorter copy for phones: .only-mobile is swapped in for .only-desktop below 600px */
+.only-mobile{
+    display: none;
+}
+.exp-summary{
+    margin-top: 10px;
+    font-size: 14px;
+}
 @media only screen and (max-width: 900px){
     .about-grid{
         grid-template-columns: 220px 1fr;
@@ -867,6 +875,12 @@ nav .fa-solid{
     }
 }
 @media only screen and (max-width: 600px){
+    .only-desktop{
+        display: none;
+    }
+    .only-mobile{
+        display: block;
+    }
     .hero-img{
         background-image: url(images/backgroundMobile.jpg);
     }
@@ -924,7 +938,7 @@ nav .fa-solid{
         padding: 0 22px;
     }
     .sub-title{
-        font-size: 36px;
+        font-size: 30px;
     }
     .eyebrow{
         font-size: 12px;
@@ -935,8 +949,8 @@ nav .fa-solid{
     }
     .about-photo{
         display: grid;
-        grid-template-columns: 130px 1fr;
-        gap: 22px;
+        grid-template-columns: 110px 1fr;
+        gap: 18px;
         align-items: center;
     }
     .photo-frame{
@@ -954,6 +968,26 @@ nav .fa-solid{
     }
     .about-text{
         font-size: 15px;
+        line-height: 1.65;
+    }
+    .opportunity-callout{
+        padding: 12px 14px;
+        gap: 10px;
+        font-size: 14px;
+    }
+    .link-row{
+        gap: 8px;
+        margin-top: 22px;
+    }
+    .section .link-row a{
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+    .tab-titles{
+        margin-top: 32px;
+    }
+    .tab-contents ul li{
+        font-size: 14px;
     }
     .tab-links{
         font-size: 16px;
@@ -973,23 +1007,46 @@ nav .fa-solid{
     }
     .exp{
         flex-direction: column;
-        gap: 18px;
-        padding: 24px 22px;
+        gap: 14px;
+        padding: 20px 18px;
     }
     .exp-logos{
         flex-direction: row;
         flex-basis: auto;
     }
     .logo-tile{
-        width: 64px;
-        height: 64px;
-        padding: 9px;
+        width: 52px;
+        height: 52px;
+        padding: 8px;
+        border-radius: 10px;
     }
     .logo-tile-wide{
-        width: 150px;
+        width: 120px;
     }
     .exp-head h2{
-        font-size: 19px;
+        font-size: 18px;
+    }
+    .exp-role{
+        font-size: 14px;
+    }
+    .exp-advisor{
+        font-size: 13px;
+    }
+    .exp ul{
+        margin-top: 10px;
+        font-size: 14px;
+    }
+    .exp ul li{
+        margin: 5px 0;
+    }
+    .exp-compact{
+        gap: 14px;
+    }
+    .side-grid{
+        gap: 20px;
+    }
+    .timeline{
+        gap: 20px;
     }
     .side-grid{
         grid-template-columns: 1fr;
@@ -1002,7 +1059,16 @@ nav .fa-solid{
         padding: 18px;
     }
     .pub-body h3{
-        font-size: 19px;
+        font-size: 18px;
+    }
+    .pub-authors{
+        font-size: 14px;
+    }
+    .pub-links{
+        gap: 8px;
+    }
+    .section .pub-links a{
+        padding: 6px 14px;
     }
 }
 @media (prefers-reduced-motion: reduce){
@@ -1014,81 +1080,3 @@ nav .fa-solid{
     .hero-veil, .hero-img-blur{ display: none; }
 }
 
-/* ------------------------------ webring ------------------------------ */
-.webring-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-    background-color: #2a2a2a;
-    padding: 15px 25px;
-    border-radius: 8px;
-    border: 1px solid #444;
-    margin: 15px auto;
-    max-width: 250px;
-    transition: all 0.3s ease;
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 999;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-.webring-container:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
-    border-color: #666;
-}
-.webring-arrow {
-    color: #e0e0e0;
-    text-decoration: none;
-    font-size: 1.5rem;
-    transition: all 0.3s ease;
-    padding: 5px 10px;
-    border-radius: 4px;
-}
-.webring-arrow:hover {
-    color: #ffffff;
-    background-color: #444;
-    transform: scale(1.1);
-}
-.webring-logo {
-    position: relative;
-    display: inline-block;
-    transition: all 0.3s ease;
-}
-.webring-logo img {
-    width: 32px;
-    height: 32px;
-    transition: all 0.3s ease;
-}
-.webring-logo:hover img {
-    transform: rotate(180deg);
-}
-.webring-tooltip {
-    position: absolute;
-    bottom: -30px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: #333;
-    color: white;
-    padding: 5px 10px;
-    border-radius: 4px;
-    font-size: 12px;
-    white-space: nowrap;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-}
-.webring-logo:hover .webring-tooltip {
-    opacity: 1;
-    visibility: visible;
-}
-@media screen and (max-width: 600px) {
-    .webring-container {
-        bottom: 10px;
-        right: 10px;
-        padding: 8px 12px;
-        gap: 8px;
-        max-width: 200px;
-    }
-}
