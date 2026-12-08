@@ -46,7 +46,10 @@
 
 <!--------------------hero------------------------------->
 <div id="header">
-    <div class="hero-bg"></div>
+    <div class="hero-bg">
+        <div class="hero-img"></div>
+        <div class="hero-img hero-img-blur"></div>
+    </div>
     <div class="hero-veil"></div>
     <div class="container">
         <div class="header-text">
@@ -331,18 +334,36 @@
             return document.getElementById(id);
         });
 
-        function onScroll(){
-            navbar.classList.toggle("scrolled", window.scrollY > 40);
-            var mid = window.scrollY + window.innerHeight * 0.35;
-            var current = "header";
-            sections.forEach(function(s){ if (s.offsetTop <= mid) current = s.id; });
-            if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) current = "contact";
-            navLinks.forEach(function(a){
-                a.classList.toggle("active", a.getAttribute("href") === "#" + current);
-            });
+        // measure section positions once (and on resize) instead of on every scroll,
+        // so scrolling never forces a layout
+        var tops = [], pageH = 0, viewH = 0, current = null, scrolled = null, ticking = false;
+        function measure(){
+            tops = sections.map(function(s){ return { id: s.id, top: s.offsetTop }; });
+            pageH = document.body.scrollHeight;
+            viewH = window.innerHeight;
+            update();
         }
-        window.addEventListener("scroll", onScroll, { passive: true });
-        onScroll();
+        function update(){
+            ticking = false;
+            var y = window.scrollY;
+            var isScrolled = y > 40;
+            if (isScrolled !== scrolled){ scrolled = isScrolled; navbar.classList.toggle("scrolled", isScrolled); }
+            var mid = y + viewH * 0.35, now = "header";
+            tops.forEach(function(s){ if (s.top <= mid) now = s.id; });
+            if (viewH + y >= pageH - 2) now = "contact";
+            if (now !== current){
+                current = now;
+                navLinks.forEach(function(a){
+                    a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+                });
+            }
+        }
+        window.addEventListener("scroll", function(){
+            if (!ticking){ ticking = true; requestAnimationFrame(update); }
+        }, { passive: true });
+        window.addEventListener("resize", measure);
+        window.addEventListener("load", measure);
+        measure();
     })();
 
     /* ---------- fade-in on scroll ---------- */
@@ -389,6 +410,8 @@
 
     /* ---------- scroll-linked hero effects (parallax, blur, fade) ---------- */
     (function(){
+        // Browsers with CSS scroll-driven animations run these effects on the compositor (see style.css)
+        if (window.CSS && CSS.supports("animation-timeline: view()")) return;
         var hero = document.getElementById("header");
         var ticking = false;
         function update(){

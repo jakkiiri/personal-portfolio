@@ -54,9 +54,7 @@ body{
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(8, 8, 8, 0.82);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    background: rgba(8, 8, 8, 0.92); /* solid, not backdrop-filter: a live blur re-renders every scroll frame */
     opacity: 0;
     transition: opacity 0.4s;
     z-index: -1;
@@ -116,25 +114,36 @@ nav ul li a.active::after{
     overflow: hidden;
     background: var(--bg);
 }
-/* background layer: drifts slower than the page and zooms in slightly */
+/* background layer: drifts slower than the page and zooms in slightly.
+   Only transform and opacity change while scrolling, so the GPU can
+   composite every frame without repainting. */
 .hero-bg{
     position: absolute;
     inset: 0;
-    background-image: url(images/background.png);
-    background-size: cover;
-    background-position: center;
     transform: translate3d(0, calc(var(--p) * 35%), 0) scale(calc(1 + var(--p) * 0.12));
     transform-origin: center top;
     will-change: transform;
 }
-/* frosted veil that fades in as you leave the hero */
+.hero-img{
+    position: absolute;
+    inset: 0;
+    background-image: url(images/background.jpg);
+    background-size: cover;
+    background-position: center;
+}
+/* pre-blurred copy of the background that cross-fades in (cheap "blur") */
+.hero-img-blur{
+    background-image: url(images/background-blur.jpg);
+    opacity: calc(var(--p) * 2.2);
+    will-change: opacity;
+}
+/* darkening veil */
 .hero-veil{
     position: absolute;
     inset: 0;
-    background: rgba(8, 8, 8, 0.45);
-    -webkit-backdrop-filter: blur(18px) saturate(1.2);
-    backdrop-filter: blur(18px) saturate(1.2);
-    opacity: calc(var(--p) * 1.6);
+    background: rgba(8, 8, 8, 0.55);
+    opacity: calc(var(--p) * 1.4);
+    will-change: opacity;
     pointer-events: none;
 }
 /* soft fade into the page colour at the bottom */
@@ -158,9 +167,8 @@ nav ul li a.active::after{
     font-size: 30px;
     transform: translate3d(0, calc(var(--p) * -120px), 0) scale(calc(1 - var(--p) * 0.08));
     transform-origin: left center;
-    opacity: calc(1 - var(--p) * 1.5);
-    filter: blur(calc(var(--p) * 10px));
-    will-change: transform, opacity, filter;
+    opacity: calc(1 - var(--p) * 1.6);
+    will-change: transform, opacity;
 }
 .header-text h1{
     font-size: 60px;
@@ -187,6 +195,47 @@ nav ul li a.active::after{
     text-transform: uppercase;
     opacity: calc(0.85 - var(--p) * 4);
     transition: color 0.3s;
+}
+/* Where supported, drive the hero effects with a CSS scroll-driven animation:
+   the compositor runs it in lockstep with scrolling (no JS, no one-frame lag).
+   The "exit" range runs from scroll 0 until the hero has fully scrolled away. */
+@supports (animation-timeline: view()){
+    #header{
+        view-timeline: --hero block;
+    }
+    .hero-bg, .hero-img-blur, .hero-veil, .header-text, .scroll-down{
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-duration: 1ms; /* required by Firefox; ignored by the timeline */
+        animation-timeline: --hero;
+        animation-range: exit 0% exit 100%;
+    }
+    .hero-bg{ animation-name: hero-bg; }
+    .hero-img-blur{ animation-name: hero-blur; }
+    .hero-veil{ animation-name: hero-veil; }
+    .header-text{ animation-name: hero-text; }
+    .scroll-down{ animation-name: hero-arrow; }
+}
+@keyframes hero-bg{
+    from{ transform: none; }
+    to{ transform: translate3d(0, 35%, 0) scale(1.12); }
+}
+@keyframes hero-blur{
+    from{ opacity: 0; }
+    45%, to{ opacity: 1; }
+}
+@keyframes hero-veil{
+    from{ opacity: 0; }
+    70%, to{ opacity: 1; }
+}
+@keyframes hero-text{
+    from{ transform: none; opacity: 1; }
+    62%{ opacity: 0; }
+    to{ transform: translate3d(0, -120px, 0) scale(0.92); opacity: 0; }
+}
+@keyframes hero-arrow{
+    from{ opacity: 0.85; }
+    22%, to{ opacity: 0; }
 }
 .scroll-down i{
     width: 48px;
@@ -258,14 +307,12 @@ nav ul li a.active::after{
 .js .reveal{
     opacity: 0;
     translate: 0 40px;
-    filter: blur(10px);
     transition: opacity 1s cubic-bezier(.2, .7, .2, 1), translate 1s cubic-bezier(.2, .7, .2, 1),
-                filter 1s cubic-bezier(.2, .7, .2, 1), transform 0.5s, border-color 0.5s, box-shadow 0.5s;
+                transform 0.5s, border-color 0.5s, box-shadow 0.5s;
 }
 .js .reveal.visible{
     opacity: 1;
     translate: none;
-    filter: none;
 }
 .about-text.reveal{
     transition-delay: 0.12s;
@@ -799,8 +846,11 @@ nav .fa-solid{
     }
 }
 @media only screen and (max-width: 600px){
-    .hero-bg{
-        background-image: url(images/backgroundMobile.png);
+    .hero-img{
+        background-image: url(images/backgroundMobile.jpg);
+    }
+    .hero-img-blur{
+        background-image: url(images/backgroundMobile-blur.jpg);
     }
     .header-text{
         margin-top: 100%;
@@ -937,9 +987,10 @@ nav .fa-solid{
 @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior: auto; }
     .scroll-down i{ animation: none; }
-    .js .reveal{ opacity: 1; translate: none; filter: none; transition: none; }
-    .hero-bg, .header-text{ transform: none; filter: none; }
-    .hero-veil{ display: none; }
+    .js .reveal{ opacity: 1; translate: none; transition: none; }
+    .hero-bg, .header-text, .hero-img-blur, .hero-veil, .scroll-down{ animation: none !important; }
+    .hero-bg, .header-text{ transform: none; }
+    .hero-veil, .hero-img-blur{ display: none; }
 }
 
 /* ------------------------------ webring ------------------------------ */
