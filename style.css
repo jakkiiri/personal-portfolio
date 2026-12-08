@@ -378,6 +378,27 @@ nav ul li a.active::after{
 .about-text > p{
     margin-bottom: 16px;
 }
+.opportunity-callout{
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--cyan);
+    border-radius: 8px;
+}
+.opportunity-callout i{
+    color: var(--cyan);
+    margin-top: 6px;
+}
+.opportunity-callout p{
+    margin: 0;
+}
+.opportunity-callout b{
+    color: #fff;
+}
 .link-row{
     display: flex;
     flex-wrap: wrap;
