@@ -1,5 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jacky Li</title>
+    <meta name="description" content="Jacky Li: Engineering Science (Machine Intelligence) student at the University of Toronto, researching robot learning and interpretability of world-action models.">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="https://kit.fontawesome.com/28217c87b5.js" crossorigin="anonymous"></script>
+</head>
+<body>
 <!---webring-->
 <div class="webring-container">
     <a href="https://webring.ayanali.net/#https://jakkii.ca?nav=prev" class="webring-arrow" title="Previous site">←</a>
@@ -9,172 +27,254 @@
     </a>
     <a href="https://webring.ayanali.net/#https://jakkii.ca?nav=next" class="webring-arrow" title="Next site">→</a>
 </div>
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jacky Li</title>
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/28217c87b5.js" crossorigin="anonymous"></script>
-</head>
-<body>
+
+<!--------------------nav------------------------------->
+<nav id="navbar">
+    <div class="nav-inner">
+        <a href="#header"><img src="images/logo.png" class="logo" alt="Jakkii"></a>
+        <ul id="sidemenu">
+            <li><a href="#header">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <i class="fa-solid fa-xmark" onclick="closemenu()"></i>
+        </ul>
+        <i class="fa-solid fa-bars" onclick="openmenu()"></i>
+    </div>
+</nav>
+
+<!--------------------hero------------------------------->
 <div id="header">
     <div class="container">
-        <nav>
-            <img src="images/logo.png" class="logo">
-            <ul id="sidemenu">
-                <li><a href="#header">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <i class="fa-solid fa-xmark" onclick="closemenu()"></i>
-            </ul>
-            <i class="fa-solid fa-bars" onclick="openmenu()"></i>
-        </nav>
         <div class="header-text">
-            <p>Robotics/AI Engineer</p>
+            <p>Robot Learning &amp; Interpretability</p>
             <h1>Hi, I'm <span>Jacky</span> <br>Li From Toronto</h1>
         </div>
     </div>
+    <a href="#about" class="scroll-down" aria-label="Scroll to About">
+        <span>Scroll</span>
+        <i class="fa-solid fa-chevron-down"></i>
+    </a>
 </div>
+
 <!--------------------about------------------------------->
-<div id="about">
+<section id="about" class="section">
     <div class="container">
-        <div class="row">
-            <div class="about-col-1">
-                <img src="images/user.png">
+        <div class="about-grid">
+            <div class="about-photo reveal">
+                <div class="photo-frame">
+                    <img src="images/user.jpg" alt="Jacky Li">
+                </div>
+                <ul class="quick-facts">
+                    <li><i class="fa-solid fa-location-dot"></i> Toronto, ON</li>
+                    <li><i class="fa-solid fa-graduation-cap"></i> EngSci, University of Toronto</li>
+                    <li><i class="fa-solid fa-flask"></i> Vector Institute · BAIR</li>
+                </ul>
             </div>
-            <div class="about-col-2">
+            <div class="about-text reveal">
+                <p class="eyebrow">01 &mdash; About</p>
                 <h1 class="sub-title">About Me</h1>
-                <p>I am a third year Electrical and Computer Engineering student at the University of Toronto.  I am 
-                    passionate about the applications of AI in Chemical and Materials Engineering. I am also interested in 
-                    applying chip design and digital logic to optimize computer hardware for AI. <br><br>I am currently looking for a Summer 2026 Internship
-                    in the fields of AI, chip design, and computer architecture. My CV can be found <a href="images/LiJackyCV.pdf" target="_blank">here</a>. You can also 
-                    contact me via the contact form below <a href="#contact">here</a>. Let's get in touch!
+                <p>
+                    I am a third-year undergraduate in <a href="https://engsci.utoronto.ca/" target="_blank">Engineering Science</a>
+                    at the University of Toronto, majoring in Machine Intelligence with a minor in Robotics.
+                    I am currently a research intern at the <a href="https://vectorinstitute.ai/" target="_blank">Vector Institute</a>,
+                    collaborating with <a href="https://bair.berkeley.edu/" target="_blank">Berkeley AI Research (BAIR)</a>, where I am advised by
+                    <a href="https://people.eecs.berkeley.edu/~trevor/" target="_blank">Trevor Darrell</a> and
+                    <a href="https://roeiherz.github.io/" target="_blank">Roei Herzig</a>.
+                    Previously, I worked with
+                    <a href="https://chem-eng.utoronto.ca/people/ya-huei-cathy-chin/" target="_blank">Prof. Cathy Chin</a>,
+                    <a href="https://scholar.google.com/citations?user=w8Ak4tsAAAAJ" target="_blank">Prof. Weilai Yu</a>, and
+                    <a href="https://chem-eng.utoronto.ca/people/sanchez-lengeling-benjamin/" target="_blank">Prof. Benjamin Sanchez-Lengeling</a>
+                    at the <a href="https://acceleration.utoronto.ca/" target="_blank">Acceleration Consortium</a>.
+                </p>
+                <p>
+                    My long-term goal is to understand the <b>internal features of AI robotic models</b> and use these findings to
+                    make them more reliable. I am interested in bridging ideas from LLM interpretability, such as probing,
+                    activation localization, and representation steering, to world-action models and VLAs, and in using the
+                    <b>representations these models learn</b> to adapt them to <b>precise, long-horizon, and out-of-distribution</b>
+                    manipulation tasks.
+                </p>
+                <p>
+                    Outside research, I am the Software Lead of U of T's
+                    <a href="https://rsx.skule.ca/" target="_blank">Robotics for Space Exploration (RSX)</a> team, where I lead
+                    the software subteam's work on path planning, computer vision, and robotic manipulation.
+                    I am also a musician who plays piano and violin and sings, and I currently conduct
+                    U of T's <a href="https://www.engineering.utoronto.ca/student-group/skule-stageband/" target="_blank">Skule Stageband</a>.
                 </p>
 
+                <div class="link-row">
+                    <a href="mailto:jakkii.li@mail.utoronto.ca"><i class="fa-solid fa-envelope"></i> Email</a>
+                    <a href="images/LiJackyCV.pdf" target="_blank"><i class="fa-solid fa-file-lines"></i> CV</a>
+                    <a href="https://scholar.google.com/citations?user=NIG1DmIAAAAJ&amp;hl=en" target="_blank"><i class="fa-brands fa-google-scholar"></i> Scholar</a>
+                    <a href="https://github.com/jakkiiri" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+                    <a href="https://x.com/jakkiiL" target="_blank"><i class="fa-brands fa-x-twitter"></i> X</a>
+                </div>
+
                 <div class="tab-titles">
-                    <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-                    <p class="tab-links" onclick="opentab('experience')">Experience</p>
-                    <p class="tab-links"onclick="opentab('education')">Education</p>
+                    <p class="tab-links active-link" onclick="opentab(event, 'education')">Education</p>
+                    <p class="tab-links" onclick="opentab(event, 'skills')">Skills</p>
                 </div>
-                <div class="tab-contents active-tab" id="skills">
+                <div class="tab-contents active-tab" id="education">
                     <ul>
-                        <li><span>Computer Vision</span><br>UNet Segmentation Models for extracting Electrode Contours from CT Battery Scans. <br> Shifting Window Transformer model for detecting rare skin diseases from clinical images. </li>
-                        <li><span>Digital Logic</span><br> FPGA implementation of a 32-bit RISC-V CPU from Verilog. <br> Graphical Processor Unit (GPU) design for image processing using Verilog. <br> Implementation of a Graphical Video Game using Verilog </li>
-                        <li><span>Full Stack Development</span><br> Web Based Multiplayer Game using React and Node.js. <br> Employed OpenAI Sora for live video generation. </li>
+                        <li><span>2024 - 2028 (Expected)</span><br>BASc in Engineering Science, Major in Machine Intelligence, Minor in Robotics - University of Toronto
+                            <br>GPA: 3.94 (Dean's List)</li>
+                        <li><span>Relevant Coursework</span><br>Deep Learning, Probabilistic Reasoning, Control Theory, Data Structures</li>
                     </ul>
                 </div>
-                <div class="tab-contents" id="experience">
+                <div class="tab-contents" id="skills">
                     <ul>
-                        <li><span>2025 - Current</span><br>ML Researcher - CellVice CT under the Supervision of Dr. Weilai Yu</li>
-                        <li><span>2024 - Current</span><br>Software Developer - UofT Rover for Space Exploration (RSX)</li>
-                        <li><span>2025 - Current</span><br>Hardware and Software Engineer - University of Toronto Flight Endurance Team (Solar Aircraft)</li>
-                    </ul>
-                </div>
-                <div class="tab-contents" id="education">
-                    <ul>
-                        <li><span>2024 - Current</span><br>BASc in Engineering Science Majoring in Electrical and Computer Engineering - University of Toronto</li>
+                        <li><span>Programming</span><br>Python, C++, C, Verilog, ARM Assembly</li>
+                        <li><span>Deep Learning &amp; Frameworks</span><br>PyTorch, LeRobot (Action Chunking Transformers), OpenCV</li>
+                        <li><span>Robotics</span><br>UR5e, Franka Research 3, Opentrons Flex</li>
                     </ul>
                 </div>
             </div>
         </div>
     </div>
-</div>
-<!--------------------skills------------------------------->
-<div id="skills">
+</section>
+
+<!--------------------experience------------------------------->
+<section id="experience" class="section">
     <div class="container">
-        <h1 class="sub-title">Skills</h1>
-        <div class="skills">
-            <div>
-                <i class="fa-solid fa-code"></i>
-                <h2>Programming Languages</h2>
-                <p>Proficient in C, C++, Java, Javascript, Python, C#, html, Css</p>
-                <a href="#">Learn more</a>
+        <p class="eyebrow reveal">02 &mdash; Experience</p>
+        <h1 class="sub-title reveal">Research Experience</h1>
+
+        <div class="timeline">
+            <div class="exp reveal">
+                <div class="exp-logos">
+                    <a href="https://bair.berkeley.edu/" target="_blank" class="logo-tile" title="Berkeley AI Research"><img src="images/logos/bair.svg" alt="Berkeley AI Research"></a>
+                    <a href="https://vectorinstitute.ai/" target="_blank" class="logo-tile" title="Vector Institute"><img src="images/logos/vector.png" alt="Vector Institute"></a>
+                </div>
+                <div class="exp-body">
+                    <div class="exp-head">
+                        <h2>Berkeley AI Research (BAIR), UC Berkeley</h2>
+                        <span class="exp-date">Jul 2026 - Present</span>
+                    </div>
+                    <p class="exp-role">Research Collaborator (Vector Institute) <span class="dot">·</span> Remote</p>
+                    <p class="exp-advisor">Advised by <a href="https://people.eecs.berkeley.edu/~trevor/" target="_blank">Trevor Darrell</a>
+                        and <a href="https://roeiherz.github.io/" target="_blank">Roei Herzig</a></p>
+                    <ul>
+                        <li>Co-developed <b>HeadLight</b>, a framework that finds attention heads specialized for interaction targeting
+                            and motion modeling in World-Action Models (WAMs) and adapts only those heads. Second author, under review.</li>
+                        <li>Evaluated HeadLight across multiple WAM architectures, showing that targeted head-level adaptation
+                            outperforms full fine-tuning and LoRA.</li>
+                        <li>Built a progress estimation method that aligns robot executions with human demonstrations using
+                            dynamic time warping (DTW).</li>
+                    </ul>
+                </div>
             </div>
-            <div>
-                <i class="fa-solid fa-hexagon-nodes-bolt"></i>
-                <h2>Machine Learning</h2>
-                <p>Experienced with ML Libraries (OpenCV, PyTorch, Tensorflow, Albumentations) and Computer Vision Model Architectures (UNet, SWIN, ViT, ResNet, etc.)</p>
-                <a href="#">Learn more</a>
+
+            <div class="exp reveal">
+                <div class="exp-logos">
+                    <a href="https://acceleration.utoronto.ca/" target="_blank" class="logo-tile" title="Acceleration Consortium"><img src="images/logos/acceleration.png" alt="Acceleration Consortium"></a>
+                </div>
+                <div class="exp-body">
+                    <div class="exp-head">
+                        <h2>Acceleration Consortium, SDL 2</h2>
+                        <span class="exp-date">May 2026 - Sep 2026</span>
+                    </div>
+                    <p class="exp-role">AI Robotics Researcher <span class="dot">·</span> Toronto, ON</p>
+                    <p class="exp-advisor">Supervised by
+                        <a href="https://chem-eng.utoronto.ca/people/ya-huei-cathy-chin/" target="_blank">Prof. Cathy Chin</a>,
+                        <a href="https://chem-eng.utoronto.ca/people/sanchez-lengeling-benjamin/" target="_blank">Prof. Benjamin Sanchez-Lengeling</a>, and
+                        <a href="https://scholar.google.com/citations?user=w8Ak4tsAAAAJ" target="_blank">Prof. Weilai Yu</a></p>
+                    <ul>
+                        <li>Led robotic platform engineering for the <b>Gibbie</b> project.</li>
+                        <li>Extended Matter Lab's hardware orchestration libraries to synchronize an Opentrons Flex liquid handler
+                            with a UR5e arm for parallel, high-throughput biofuel absorption experiments.</li>
+                        <li>Turned outputs from chemistry foundation models into scientific agents that propose new experiments
+                            and translate SOPs into executable robot protocols.</li>
+                    </ul>
+                </div>
             </div>
-            <div>
-                <i class="fa-solid fa-crop"></i>
-                <h2>Digital Logic</h2>
-                <p>Experienced with Verilog, VHDL, and FPGA design. Familiar with SystemVerilog and Verilog-AMS for modeling and simulation of digital systems.</p>
-                <a href="#">Learn more</a>
+        </div>
+
+        <h2 class="sub-heading reveal">Outside Research</h2>
+        <div class="side-grid">
+            <div class="exp exp-compact reveal">
+                <div class="exp-logos">
+                    <a href="https://rsx.skule.ca/" target="_blank" class="logo-tile" title="Robotics for Space Exploration"><img src="images/logos/rsx.png" alt="Robotics for Space Exploration"></a>
+                </div>
+                <div class="exp-body">
+                    <div class="exp-head">
+                        <h2>Robotics for Space Exploration (RSX)</h2>
+                    </div>
+                    <p class="exp-role">Software Lead <span class="dot">·</span> University of Toronto</p>
+                    <ul>
+                        <li>Path-planning simulation on desert and mountain terrain.</li>
+                        <li>Computer vision models for object recognition.</li>
+                        <li>Pick-and-place policy training on the team's custom robotic arm.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="exp exp-compact reveal">
+                <div class="exp-logos">
+                    <a href="https://www.engineering.utoronto.ca/student-group/skule-stageband/" target="_blank" class="logo-tile logo-tile-wide" title="Skule Stageband"><img src="images/logos/stageband.png" alt="Skule Stageband"></a>
+                </div>
+                <div class="exp-body">
+                    <div class="exp-head">
+                        <h2>Skule Stageband</h2>
+                    </div>
+                    <p class="exp-role">Conductor <span class="dot">·</span> University of Toronto</p>
+                    <ul>
+                        <li>Conducting U of T Engineering's Skule Stageband.</li>
+                        <li>Musician on piano, violin, and vocals.</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </div>
-</div>
-<!------------projects--------------------->
-<div id="projects">
+</section>
+
+<!------------publications--------------------->
+<section id="publications" class="section">
     <div class="container">
-        <h1 class="sub-title">Projects</h1>
-        <div class="work-list">
-            <div class="work">
-                <img src="images/work-1.png">
-                <div class="layer">
-                    <h3>Krackle.co</h3>
-                    <p>Online multiplayer game where users compete in a game of Try Not to Laugh.  
-                        ML is used to recognize facial expressions
-                    </p>
-                    <a href="https://www.krackle.co/" target="_blank"><i class="fa-solid fa-up-right-from-square"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/work-2.png">
-                <div class="layer">
-                    <h3>Teaching Basics</h3>
-                    <p> 2D task based horror game that incorporates a functional enemy AI using the Breadth First Search
-                        (BFS) algorithm
-                    </p>
-                    <a href="https://github.com/jakkiiri/mrswongsbasics" target="_blank"><i class="fa-solid fa-up-right-from-square"></i></a></div>
-            </div>
-            <div class="work">
-                <img src="images/work-3.png">
-                <div class="layer">
-                    <h3>Bicycle Generator</h3>
-                    <p>DC generator that transforms the kinetic energy of bicycle gears into usable electrical energy.  
-                       Adapters are used to charge mobile devices
-                    </p>
-                    <a href="#"><i class="fa-solid fa-up-right-from-square"></i></a>
+        <p class="eyebrow reveal">03 &mdash; Publications</p>
+        <h1 class="sub-title reveal">Publications</h1>
+        <div class="pub-list">
+            <div class="pub reveal">
+                <a class="pub-img" href="https://headlight-wam.github.io/" target="_blank">
+                    <img src="images/headlight.png" alt="HeadLight overview figure">
+                </a>
+                <div class="pub-body">
+                    <span class="pub-badge">Under Review · 2026</span>
+                    <h3>Targeted Adaptation of World-Action Models via Interaction and Motion Heads</h3>
+                    <p class="pub-authors">Yuze Zhu, <span class="me">Jacky Li</span>, Yusen Luo, Ken Jiankun Zheng, Chancharik Mitra,
+                        Trevor Darrell, Roei Herzig</p>
+                    <div class="pub-links">
+                        <a href="https://arxiv.org/abs/2611.33963" target="_blank"><i class="fa-solid fa-file-lines"></i> Paper</a>
+                        <a href="https://github.com/sunrise-yuze/HeadLight" target="_blank"><i class="fa-brands fa-github"></i> Code</a>
+                        <a href="https://headlight-wam.github.io/" target="_blank"><i class="fa-solid fa-globe"></i> Project</a>
+                    </div>
                 </div>
             </div>
         </div>
-        <a href="#" class="btn">See more</a>
     </div>
-</div>
+</section>
+
 <!-----------Contact--------->
-<div id="contact">
+<section id="contact" class="section">
     <div class="container">
-        <div class="row">
-            <div class="contact-left">
-                <h1 class = "sub-title">Contact Me</h1>
-                <p>
-                    <a href="mailto:licc06ca@gmail.com" target="_blank">
-                        <i class="fa-solid fa-paper-plane"></i> licc06ca@gmail.com
-                    </a>
-                </p>
-                <p>
-                    <a href="tel:6473950715" target="_blank">
-                        <i class="fa-solid fa-square-phone"></i> 647-395-0715
+        <div class="contact-grid">
+            <div class="contact-left reveal">
+                <p class="eyebrow">04 &mdash; Contact</p>
+                <h1 class="sub-title">Contact Me</h1>
+                <p class="contact-blurb">Feel free to reach out about research, collaborations, or music.</p>
+                <p class="contact-mail">
+                    <a href="mailto:jakkii.li@mail.utoronto.ca">
+                        <i class="fa-solid fa-paper-plane"></i> jakkii.li@mail.utoronto.ca
                     </a>
                 </p>
                 <div class="social-icons">
-                    <a href="https://www.linkedin.com/in/jacky-li-851687282/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://github.com/jakkiiri" target="_blank"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://www.instagram.com/jakkiiri/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-slack"></i></a>
+                    <a href="mailto:jakkii.li@mail.utoronto.ca" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="https://scholar.google.com/citations?user=NIG1DmIAAAAJ&amp;hl=en" target="_blank" title="Google Scholar"><i class="fa-brands fa-google-scholar"></i></a>
+                    <a href="https://github.com/jakkiiri" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://x.com/jakkiiL" target="_blank" title="X"><i class="fa-brands fa-x-twitter"></i></a>
                 </div>
                 <a href="images/LiJackyCV.pdf" class="btn btn2" target="_blank">View CV</a>
             </div>
-            <div class="contact-right">
+            <div class="contact-right reveal">
                 <form name="submit-to-google-sheet" id="contact-form">
                     <input type="text" name="Name" placeholder="Your Name" required>
                     <input type="email" name="Email" placeholder="Your Email" required>
@@ -186,30 +286,27 @@
         </div>
     </div>
     <div class="copyright">
-        <p>Copyright © Jacky Li. All Rights Reserved. Made with HTML & CSS.</p>
+        <p>Copyright © 2026 Jacky Li. All Rights Reserved. Made with HTML &amp; CSS.</p>
     </div>
-</div>
+</section>
 
 <script>
-
+    /* ---------- about tabs ---------- */
     var tablinks = document.getElementsByClassName("tab-links");
     var tabcontents = document.getElementsByClassName("tab-contents");
 
-    function opentab(tabname){
-        for (tablink of tablinks){
+    function opentab(event, tabname){
+        for (var tablink of tablinks){
             tablink.classList.remove("active-link");
         }
-        for (tabcontent of tabcontents){
+        for (var tabcontent of tabcontents){
             tabcontent.classList.remove("active-tab");
         }
         event.currentTarget.classList.add("active-link");
         document.getElementById(tabname).classList.add("active-tab");
     }
 
-</script>
-
-<script>
-
+    /* ---------- mobile menu ---------- */
     var sidemenu = document.getElementById("sidemenu");
 
     function openmenu(){
@@ -218,46 +315,154 @@
     function closemenu(){
         sidemenu.style.right = "-200px";
     }
-
+    for (var link of sidemenu.querySelectorAll("a")){
+        link.addEventListener("click", closemenu);
+    }
 </script>
 
 <script>
+    /* ---------- navbar background + active link ---------- */
+    (function(){
+        var navbar = document.getElementById("navbar");
+        var navLinks = document.querySelectorAll("#sidemenu a");
+        var sections = ["header", "about", "experience", "publications", "contact"].map(function(id){
+            return document.getElementById(id);
+        });
+
+        function onScroll(){
+            navbar.classList.toggle("scrolled", window.scrollY > 40);
+            var mid = window.scrollY + window.innerHeight * 0.35;
+            var current = "header";
+            sections.forEach(function(s){ if (s.offsetTop <= mid) current = s.id; });
+            if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) current = "contact";
+            navLinks.forEach(function(a){
+                a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+            });
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+    })();
+
+    /* ---------- fade-in on scroll ---------- */
+    (function(){
+        var items = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window)){
+            items.forEach(function(el){ el.classList.add("visible"); });
+            return;
+        }
+        var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(entry){
+                if (entry.isIntersecting){
+                    entry.target.classList.add("visible");
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        items.forEach(function(el){ io.observe(el); });
+    })();
+
+    /* ---------- hero <-> about snap scrolling ----------
+       Scrolling down anywhere on the title page jumps straight to About;
+       scrolling up from the top of About jumps straight back to the title page. */
+    (function(){
+        var about = document.getElementById("about");
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var snapping = false;
+        var touchStartY = null;
+
+        function aboutTop(){ return about.offsetTop; }
+        function inHero(){ return window.scrollY < aboutTop() - 2; }
+        function atAboutTop(){ var y = window.scrollY; return y > 0 && y <= aboutTop() + 2; }
+
+        function snapTo(target){
+            snapping = true;
+            window.scrollTo({ top: target, behavior: reduceMotion ? "auto" : "smooth" });
+            var start = performance.now();
+            (function check(){
+                if (Math.abs(window.scrollY - target) < 2 || performance.now() - start > 1200){
+                    setTimeout(function(){ snapping = false; }, 120);
+                } else {
+                    requestAnimationFrame(check);
+                }
+            })();
+        }
+
+        window.addEventListener("wheel", function(e){
+            if (e.ctrlKey) return; // pinch-zoom on trackpads
+            if (snapping){ e.preventDefault(); return; }
+            if (e.deltaY > 0 && inHero()){
+                e.preventDefault(); snapTo(aboutTop());
+            } else if (e.deltaY < 0 && atAboutTop()){
+                e.preventDefault(); snapTo(0);
+            }
+        }, { passive: false });
+
+        window.addEventListener("keydown", function(e){
+            var tag = (e.target.tagName || "").toLowerCase();
+            if (tag === "input" || tag === "textarea") return;
+            var down = ["ArrowDown", "PageDown", " "].indexOf(e.key) !== -1 && !e.shiftKey;
+            var up = ["ArrowUp", "PageUp"].indexOf(e.key) !== -1 || (e.key === " " && e.shiftKey);
+            if (snapping && (down || up)){ e.preventDefault(); return; }
+            if (down && inHero()){ e.preventDefault(); snapTo(aboutTop()); }
+            else if (up && atAboutTop()){ e.preventDefault(); snapTo(0); }
+        });
+
+        window.addEventListener("touchstart", function(e){
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        window.addEventListener("touchmove", function(e){
+            if (touchStartY === null) return;
+            if (snapping){ e.preventDefault(); return; }
+            var dy = touchStartY - e.touches[0].clientY; // > 0 means the finger moved up (scrolling down)
+            if (dy > 0 && inHero()){
+                e.preventDefault();
+                if (dy > 30){ touchStartY = null; snapTo(aboutTop()); }
+            } else if (dy < 0 && atAboutTop()){
+                e.preventDefault();
+                if (dy < -30){ touchStartY = null; snapTo(0); }
+            }
+        }, { passive: false });
+
+        window.addEventListener("touchend", function(){ touchStartY = null; }, { passive: true });
+    })();
+</script>
+
+<script>
+    // Google Apps Script web app that appends form submissions to a Google Sheet.
+    // If you redeploy the script, paste the new /exec URL here.
     const scriptURL = 'https://script.google.com/macros/s/AKfycbxTNuz6BI2Rlc6yGb0HypkeTwZwMEDwCf83xUnG9Zz9t1Cf4oE_uzhpG0GrzydiiB-p/exec'
     const form = document.querySelector('[name="submit-to-google-sheet"]');
     const msg = document.getElementById("msg");
-  
+
     form.addEventListener('submit', function(e) {
         e.preventDefault();
-        
-        // Show loading state
+
         const submitBtn = form.querySelector('button[type="submit"]');
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
-        
-        fetch(scriptURL, { 
-            method: 'POST', 
+
+        fetch(scriptURL, {
+            method: 'POST',
             body: new FormData(form)
         })
         .then(response => {
             if (!response.ok) {
-                throw new Error('Network response was not ok');
+                throw new Error('HTTP ' + response.status);
             }
             msg.innerHTML = "Message sent successfully";
             form.reset();
         })
         .catch(error => {
             console.error('Error!', error.message);
-            msg.innerHTML = "Something went wrong. Please try again.";
+            msg.innerHTML = 'Something went wrong. Please email me at <a href="mailto:jakkii.li@mail.utoronto.ca">jakkii.li@mail.utoronto.ca</a>.';
         })
         .finally(() => {
-            // Reset button state
             submitBtn.disabled = false;
             submitBtn.textContent = 'Submit';
-            
-            // Clear success message after 5 seconds
             setTimeout(() => {
                 msg.innerHTML = "";
-            }, 5000);
+            }, 8000);
         });
     });
 </script>
